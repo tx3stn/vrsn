@@ -105,6 +105,7 @@ func TestGetVersionFilesInDirectory(t *testing.T) {
 				"build.gradle",
 				"build.gradle.kts",
 				"Cargo.toml",
+				"Chart.yaml",
 				"CMakeLists.txt",
 				"MODULE.bazel",
 				"package.json",
