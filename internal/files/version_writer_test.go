@@ -49,6 +49,24 @@ func TestWriteVersionToFile(t *testing.T) {
 			newVersion:    "0.3.3",
 			expectedError: nil,
 		},
+		"WritesVersionToYAMLFileWithBestEffort": {
+			parentDir:     "all",
+			inputFile:     "app.yaml",
+			newVersion:    "1.4.3",
+			expectedError: nil,
+		},
+		"WritesVersionToChartYAML": {
+			parentDir:     "all",
+			inputFile:     "Chart.yaml",
+			newVersion:    "0.1.1",
+			expectedError: nil,
+		},
+		"ReturnsErrorForInvalidChartYAML": {
+			parentDir:     "no-version",
+			inputFile:     "Chart.yaml",
+			newVersion:    "",
+			expectedError: files.ErrGettingVersionFromChartYAML,
+		},
 		"WritesVersionToBUILDBazel": {
 			parentDir:     "all",
 			inputFile:     "BUILD.bazel",
@@ -217,6 +235,12 @@ func TestWriteVersionToFile(t *testing.T) {
 			newVersion:    "v0.0.10",
 			expectedError: nil,
 		},
+		"WritesPrefixedVersionToChartYAML": {
+			parentDir:     "prefixed",
+			inputFile:     "Chart.yaml",
+			newVersion:    "v0.1.1",
+			expectedError: nil,
+		},
 	}
 
 	for name, tc := range testCases {
@@ -244,8 +268,8 @@ func TestWriteVersionToFile(t *testing.T) {
 }
 
 // TestWriteVersionToFileOnlyUpdatesFirstMatch is the regression test for
-// files where other version strings appear after the package version, such as
-// dependency constraints, which must not be rewritten by a bump.
+// files where other version strings, such as dependency constraints, sit
+// alongside the package version and must not be rewritten by a bump.
 func TestWriteVersionToFileOnlyUpdatesFirstMatch(t *testing.T) {
 	t.Parallel()
 
@@ -276,6 +300,18 @@ description = "testing dependency versions are not clobbered"
 [tool.poetry.dependencies]
 python = "3.11.4"
 requests = { version = "2.32.3" }
+`,
+		},
+		"OnlyUpdatesChartVersionInChartYAML": {
+			inputFile: "Chart.yaml",
+			expectedContents: `apiVersion: v2
+name: with-deps
+dependencies:
+  - name: redis
+    version: 17.0.0
+    repository: https://charts.example.com
+version: 2.0.0
+appVersion: "1.0.0"
 `,
 		},
 	}

@@ -35,6 +35,7 @@ Currently supported version files:
 | `BUILD.bazel`, `MODULE.bazel` | ![Bazel](https://img.shields.io/badge/bazel-%2343A047.svg?style=for-the-badge&logo=bazel&logoColor=white) |
 | `build.gradle`, `build.gradle.kts` | ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=java&logoColor=white) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) |
 | `Cargo.toml` | ![Rust](https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white) |
+| `Chart.yaml` | ![Helm](https://img.shields.io/badge/helm-%230F1689.svg?style=for-the-badge&logo=helm&logoColor=white) |
 | `CMakeLists.txt` | ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) |
 | `package.json` | ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) |
 | `pyproject.toml` | ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) |
@@ -44,11 +45,17 @@ Currently supported version files:
 
 Using a version file that isn't in the list? If you pass it explicitly with
 the `--file` flag, `vrsn` will attempt best effort matching: it looks for a
-string like `version = X` line, with single, double or no quotes. So a file
-like `version.ts` containing:
+`version = X` or `version: X` line, with single, double or no quotes. So a
+`version.ts` containing:
 
 ```ts
 export const version = '0.0.10';
+```
+
+or a YAML file containing:
+
+```yaml
+version: 0.1.0
 ```
 
 will work without any extra configuration.

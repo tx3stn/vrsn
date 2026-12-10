@@ -51,6 +51,9 @@ const (
 	// android:versionCode attribute can't be found inside an AndroidManifest.xml
 	// file but a version code bump was requested.
 	ErrGettingVersionCodeFromAndroidManifest
+	// ErrGettingVersionFromChartYAML is the error when a top level version key
+	// can't be found inside a Helm Chart.yaml file.
+	ErrGettingVersionFromChartYAML
 )
 
 // Error returns the error string for the error enum.
@@ -108,6 +111,9 @@ func (e Error) Error() string {
 
 	case ErrGettingVersionCodeFromAndroidManifest:
 		return "unable to read android:versionCode from AndroidManifest.xml"
+
+	case ErrGettingVersionFromChartYAML:
+		return "unable to read version from Chart.yaml"
 
 	default:
 		return "unknown error"

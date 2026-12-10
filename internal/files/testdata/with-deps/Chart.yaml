@@ -1,0 +1,8 @@
+apiVersion: v2
+name: with-deps
+dependencies:
+  - name: redis
+    version: 17.0.0
+    repository: https://charts.example.com
+version: 1.0.0
+appVersion: "1.0.0"

@@ -61,6 +61,30 @@ func TestGetVersionFromFile(t *testing.T) {
 			expectedError: nil,
 			expected:      "0.3.2",
 		},
+		"ReturnsVersionFromYAMLFileWithBestEffort": {
+			parentDir:     "all",
+			inputFile:     "app.yaml",
+			expectedError: nil,
+			expected:      "1.4.2",
+		},
+		"ReturnsVersionFromChartYAML": {
+			parentDir:     "all",
+			inputFile:     "Chart.yaml",
+			expectedError: nil,
+			expected:      "0.1.0",
+		},
+		"ReturnsTopLevelVersionFromChartYAMLWithDependencies": {
+			parentDir:     "with-deps",
+			inputFile:     "Chart.yaml",
+			expectedError: nil,
+			expected:      "1.0.0",
+		},
+		"ReturnsErrorFromInvalidChartYAML": {
+			parentDir:     "no-version",
+			inputFile:     "Chart.yaml",
+			expectedError: files.ErrGettingVersionFromChartYAML,
+			expected:      "",
+		},
 		"ReturnsVersionFromBUILDBazel": {
 			parentDir:     "all",
 			inputFile:     "BUILD.bazel",
@@ -279,6 +303,24 @@ func TestGetVersionFromString(t *testing.T) {
 			expectedError: nil,
 			expected:      "0.3.2",
 		},
+		"ReturnsVersionFromYAMLFileWithBestEffort": {
+			parentDir:     "all",
+			inputFile:     "app.yaml",
+			expectedError: nil,
+			expected:      "1.4.2",
+		},
+		"ReturnsVersionFromChartYAML": {
+			parentDir:     "all",
+			inputFile:     "Chart.yaml",
+			expectedError: nil,
+			expected:      "0.1.0",
+		},
+		"ReturnsErrorFromInvalidChartYAML": {
+			parentDir:     "no-version",
+			inputFile:     "Chart.yaml",
+			expectedError: files.ErrGettingVersionFromChartYAML,
+			expected:      "",
+		},
 		"ReturnsVersionFromPackageJSON": {
 			parentDir:     "all",
 			inputFile:     "package.json",
@@ -386,6 +428,12 @@ func TestGetVersionFromString(t *testing.T) {
 			inputFile:     "version.ts",
 			expectedError: nil,
 			expected:      "v0.0.9",
+		},
+		"ReturnsVersionWithPrefixFromChartYAML": {
+			parentDir:     "prefixed",
+			inputFile:     "Chart.yaml",
+			expectedError: nil,
+			expected:      "v0.1.0",
 		},
 		"ReturnsVersionFromAndroidManifest": {
 			parentDir:     "all",

@@ -76,9 +76,11 @@ var gradleMatcher = versionFileMatcher{
 	versionRegex:   tomlMatcher.versionRegex,
 }
 
-// bestEffortRegex matches toml style `version = X` lines with single, double
-// or no quotes.
-var bestEffortRegex = regexp.MustCompile(`(.*)(version\s*=\s*['"]?)(?P<semver>v*\d+\.\d+\.\d+)(.*)`)
+// bestEffortRegex matches `version = X` and `version: X` lines with single,
+// double or no quotes.
+var bestEffortRegex = regexp.MustCompile(
+	`(.*)(version\s*[=:]\s*['"]?)(?P<semver>v*\d+\.\d+\.\d+)(.*)`,
+)
 
 // bestEffortMatcher is the fallback for files explicitly provided with the
 // --file flag that don't match any of the supported version files.
@@ -120,6 +122,16 @@ var versionFileMatchers = map[string]versionFileMatcher{
 	"build.gradle":     gradleMatcher,
 	"build.gradle.kts": gradleMatcher,
 	"Cargo.toml":       tomlMatcher,
+	"Chart.yaml": {
+		// Only the unindented key is the chart version. Indented ones belong
+		// to entries in the dependencies list.
+		lineMatcher:    regexp.MustCompile(`^version\s*:`).MatchString,
+		notFoundError:  ErrGettingVersionFromChartYAML,
+		singleLineFile: false,
+		versionRegex: regexp.MustCompile(
+			`(.*)(version\s*:\s*['"]?)(?P<semver>v*\d+\.\d+\.\d+)(.*)`,
+		),
+	},
 	"CMakeLists.txt": {
 		lineMatcher: func(line string) bool {
 			return strings.Contains(line, "project(")
