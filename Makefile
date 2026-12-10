@@ -27,8 +27,8 @@ build-image:
 	@docker build --platform linux/${GOARCH} --tag ${IMAGE} .
 
 .PHONY: generate-gifs
-generate-gifs: build
-	@docker build --tag ${BINARY_NAME}-vhs:demo -f ./.docker/demo-gif.Dockerfile .
+generate-gifs:
+	@docker build --build-arg VERSION=${VERSION} --tag ${BINARY_NAME}-vhs:demo -f ./.docker/demo-gif.Dockerfile .
 	@docker run --rm -v ${PWD}:/vhs ${BINARY_NAME}-vhs:demo /vhs/.scripts/gifs/demo.tape
 	@docker run --rm -v ${PWD}:/vhs ${BINARY_NAME}-vhs:demo /vhs/.scripts/gifs/accessible-mode.tape
 
