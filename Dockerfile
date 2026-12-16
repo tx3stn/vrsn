@@ -1,10 +1,10 @@
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 
 RUN apk upgrade --no-cache && \
 	apk add --no-cache \
-	curl=8.23.0-r0 \
-	git=2.54.1-r0 \
-	musl-dev=1.2.6-r3 && \
+	curl=8.24.0-r0 \
+	git=2.56.1-r0 \
+	musl-dev=1.2.6-r7 && \
 	rm -rf /var/cache/apk/*
 
 ENV WORKDIR=/repo
