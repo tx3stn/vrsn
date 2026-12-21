@@ -8,7 +8,7 @@ COPY . .
 ARG VERSION
 RUN CGO_ENABLED=0 go build -ldflags "-X github.com/tx3stn/vrsn/cmd.Version=${VERSION}" -o vrsn
 
-FROM ghcr.io/charmbracelet/vhs:v2.0.0
+FROM ghcr.io/charmbracelet/vhs:v2.0.1
 
 RUN rm -rf /var/lib/apt/lists/* && \
 	apt-get update --allow-releaseinfo-change && \
